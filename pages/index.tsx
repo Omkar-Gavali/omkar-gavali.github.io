@@ -6,10 +6,12 @@ import Layout from '@components/layout';
 import Logo from '@components/logo';
 import Tech from '@components/tech';
 import { PostType, ProjectType } from '@types';
+import Publications from '@components/publications';
 
 type HomeProps = {
   title: string;
   description: string;
+
   projects: ProjectType[];
   posts: PostType[];
 };
@@ -86,7 +88,8 @@ export default function Home({ title, description, projects, posts }: HomeProps)
           </div>
         </div>
       </section>
-
+      
+      <Publications limit={4} />
       <section id="projects" className="pattern">
         <div className="container" data-aos="fade-left">
           <h2>Projects</h2>

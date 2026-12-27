@@ -4,6 +4,10 @@ export const nav = [
     link: '/#',
   },
   {
+  text: 'Publications',
+  link: '/publications',
+  },
+  {
     text: 'Projects',
     link: '/projects',
   },
