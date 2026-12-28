@@ -27,7 +27,8 @@ const footerLinks = [
 export default function Footer() {
   return (
     <footer id="contact" className="contact over-h svg-divider">
-      <div className="container" data-aos="fade-left">
+      <div className="container" data-aos="fade-right" data-aos-duration="1000"
+        >
         <p className="mb-5">Feel free to get in touch and stay connected with me via these different channels.</p>
         <div className="mb-10">
           {footerLinks.map((f) => {

@@ -18,12 +18,16 @@ type LayoutProps = {
 };
 
 export default function Layout({ title, description, img, url, children, itemtype, published, modified }: LayoutProps) {
-  const [theme, setTheme] = useState<ThemeType>('');
+  
+  const [theme, setTheme] = useState<ThemeType>('light');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      let localTheme = window.localStorage.getItem('theme');
-      setTheme(localTheme as ThemeType);
+    const localTheme = window.localStorage.getItem('theme');
+
+    if (localTheme === 'light' || localTheme === 'dark') {
+      setTheme(localTheme);
+    } else {
+      setTheme('light');
     }
   }, []);
 
@@ -32,7 +36,6 @@ export default function Layout({ title, description, img, url, children, itemtyp
     window.localStorage.setItem('theme', newTheme);
     setTheme(newTheme);
   };
-
   const fullImageUrl = img ? (img.startsWith('http') ? img : `https://remybeumier.be${img}`) : null;
 
   return (
@@ -47,15 +50,15 @@ export default function Layout({ title, description, img, url, children, itemtyp
 
         <meta property="og:title" content={title} key="og:title" />
         <meta property="og:description" content={description} key="og:description" />
-        <meta property="og:url" content={url || 'https://remybeumier.be'} key="og:url" />
-        <meta property="og:image" content={fullImageUrl || 'https://remybeumier.be/images/rb.jpg'} key="og:image" />
+        <meta property="og:url" content={url || 'https://omkar-gavali.github.io'} key="og:url" />
+        <meta property="og:image" content={fullImageUrl || 'https://omkar-gavali.github.io/images/rb.jpg'} key="og:image" />
 
         <meta property="twitter:title" content={title} key="twitter:title" />
         <meta property="twitter:description" content={description} key="twitter:description" />
-        <meta property="twitter:url" content={url || 'https://remybeumier.be'} key="twitter:url" />
+        <meta property="twitter:url" content={url || 'https://omkar-gavali.github.io'} key="twitter:url" />
         <meta
           property="twitter:image"
-          content={fullImageUrl || 'https://remybeumier.be/images/rb.jpg'}
+          content={fullImageUrl || 'https://omkar-gavali.github.io/images/rb.jpg'}
           key="twitter:image"
         />
 

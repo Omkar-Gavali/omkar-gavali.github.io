@@ -18,7 +18,12 @@ export default function Publications({ limit }: PublicationsProps) {
 
   return (
     <section id="publications">
-      <div className="container">
+      <div
+        className="container"
+        data-aos={limit ? 'fade-left' : undefined}
+        data-aos-duration="1000"
+        data-aos-easing="ease-out"
+      >
         <h2>Publications</h2>
 
         {items.map((publication, index) => (

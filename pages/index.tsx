@@ -23,7 +23,12 @@ export default function Home({ title, description, projects, posts }: HomeProps)
     <Layout title={title} description={description}>
       <section id="splash" className="splash">
         <div>
-          <div className="container" data-aos="fade-up">
+        <div
+          className="container"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+          data-aos-easing="ease-out"
+        >
             <div className="t-center">
               <h1>Omkar Gavali</h1>
               <p>Machine Learning Researcher</p>
@@ -35,7 +40,12 @@ export default function Home({ title, description, projects, posts }: HomeProps)
 
       <section id="about" className="about svg-divider">
         <div className="home-shapes"></div>
-        <div className="container" data-aos="fade-right">
+        <div
+          className="container"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+          data-aos-easing="ease-out"
+        >
           <div className="cols cols-lg">
             <div className="col">
               <h2>I'm Omkar, a Research Software Engineer and PhD candidate at the University of Marburg, working at the intersection of computer vision, machine learning and multimodal information retrieval. </h2>
@@ -102,7 +112,12 @@ export default function Home({ title, description, projects, posts }: HomeProps)
       
       <Publications limit={4} />
       <section id="projects" className="pattern">
-        <div className="container" data-aos="fade-left">
+        <div
+          className="container"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+          data-aos-easing="ease-out"
+        >
           <h2>Projects</h2>
             <p>Projects under construction....🛠️ assembling cool stuff & bribing the bugs with snacks. Check back soon!</p>
           {/* <Grid data={projects.filter((x) => x.homepage).slice(0, 3)} className="mt-10 mb-10" />
@@ -118,7 +133,12 @@ export default function Home({ title, description, projects, posts }: HomeProps)
       </section>
 
       <section id="blog" className="">
-        <div className="container" data-aos="fade-right">
+        <div
+          className="container"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+          
+        >
           <h2>Blog</h2>
           <p>I write some stuff about coding and the web in general. Updates coming soon!!.</p>
           {/* <Grid data={posts.slice(0, 3)} className="mt-10 mb-10" />
