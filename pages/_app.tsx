@@ -64,6 +64,7 @@ export default function MyApp({ Component, pageProps }) {
 
         <meta name="theme-color" content="#009688" key="theme-color" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=2" />
       </Head>
       <Component {...pageProps} />
     </>

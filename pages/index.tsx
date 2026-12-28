@@ -38,17 +38,28 @@ export default function Home({ title, description, projects, posts }: HomeProps)
         <div className="container" data-aos="fade-right">
           <div className="cols cols-lg">
             <div className="col">
-              <h2>I'm Omkar, I'm a Research Software Engineer and PhD candidate at the University of Marburg, working at the intersection of machine learning and multimodal information retrieval. </h2>
+              <h2>I'm Omkar, a Research Software Engineer and PhD candidate at the University of Marburg, working at the intersection of computer vision, machine learning and multimodal information retrieval. </h2>
               <p>
-                Currently, I'm part of the <strong>Visual Analytics for Images from Colonial Contexts (<em>VaBiKo</em>)</strong> project at the <strong>University of Marburg</strong>, where I develop <em>research software</em> and conduct studies on <strong>multimodal information retrieval</strong>. I'm pursuing my <strong>PhD</strong> under the supervision of <strong>Prof. Dr. Ralph Ewerth</strong>, focusing on methods that integrate <strong>visual</strong> and <strong>textual understanding</strong> to enhance <em>information access</em> and <em>discovery</em>.
-              </p>
+                Currently, I am part of the Visual Analytics for Images
+                from Colonial Contexts (<strong>VaBiKo</strong>) project,
+                pursuing my PhD under the supervision of Prof. Dr. Ralph Ewerth.
+                My research focuses on
+                <strong> bias in vision-language models (VLMs)</strong>,
+                particularly in historical image collections.
+                I also investigate machine learning methods for visual
+                concept detection, face detection and face recognition,
+                examining potential biases across these tasks.
+             </p>
+
 
               <p>
                 I hold a <strong>Master’s degree</strong> in <strong>IT Business & Digitalization</strong> from <strong>HTW Berlin</strong>, where my thesis, <em>“Information Retrieval on Large Corpus of Data Using LLM: RAG Approach”</em>, investigated the integration of <strong>large language models (LLMs)</strong> for <em>efficient data retrieval</em>.
               </p>
 
               <p className="mb-5">
-                Outside my core research, I'm passionate about developing <strong>intelligent systems</strong> that make information more <em>accessible</em> and <em>interpretable</em> through <strong>machine learning</strong> and <strong>data visualization</strong>.
+                My broader research interests include trustworthy AI
+                and the development of reliable and fair machine
+                learning systems.
               </p>
 
               
@@ -93,7 +104,7 @@ export default function Home({ title, description, projects, posts }: HomeProps)
       <section id="projects" className="pattern">
         <div className="container" data-aos="fade-left">
           <h2>Projects</h2>
-            <p>Projects under construction — assembling cool stuff & bribing the bugs with snacks. Check back soon!</p>
+            <p>Projects under construction....🛠️ assembling cool stuff & bribing the bugs with snacks. Check back soon!</p>
           {/* <Grid data={projects.filter((x) => x.homepage).slice(0, 3)} className="mt-10 mb-10" />
           <div className="btn-wrapper-right">
             <Link href="/projects">
@@ -133,7 +144,7 @@ export async function getStaticProps() {
     props: {
       title: 'Omkar Gavali | ML Researcher',
       description:
-        "Omkar Gavali's portfolio website as a AI Developer Based in Berlin. Discover a bit about myself, my projects, my posts and how to contact me.",
+        "Omkar Gavali's portfolio website as a AI Developer Based in Marburg. Discover a bit about myself, my projects, my posts and how to contact me.",
       projects: projects,
       posts: posts,
     },

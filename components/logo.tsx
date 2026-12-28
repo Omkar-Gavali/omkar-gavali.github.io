@@ -1,121 +1,176 @@
 export default function Logo() {
+  const logoColor = '#009688';
+  const starColor = '#C5A059';
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 200 200"
+      viewBox="-8 -8 422 496"
       width="100px"
       height="100px"
+      role="img"
+      aria-label="OM Monogram"
     >
       <defs>
-        {/* Gradient for the letters */}
-        <linearGradient
-          id="gradient"
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
-          gradientUnits="userSpaceOnUse"
+        {/* Animated mask for drawing O */}
+        <mask
+          id="om-ring-mask"
+          maskUnits="userSpaceOnUse"
+          x="-8"
+          y="-8"
+          width="422"
+          height="496"
         >
-          <stop offset="0%" stopColor="#0096db" />
-          <stop offset="100%" stopColor="#004d40" />
-        </linearGradient>
+          <path
+            className="om-ring-draw"
+            d="
+              M202 128
+              C111 128 33 198 33 287
+              C33 377 111 447 202 447
+              C293 447 371 377 371 287
+              C371 198 293 128 202 128
+              Z
+            "
+            fill="none"
+            stroke="white"
+            strokeWidth="58"
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={0}
+          />
+        </mask>
+
+        {/* Animated reveal for M */}
+        <clipPath id="om-letter-mask">
+          <rect
+            className="om-letter-reveal"
+            x="0"
+            y="0"
+            width="405"
+            height="480"
+          />
+        </clipPath>
       </defs>
-      {/* Outer circle with animation */}
-      <circle
-        cx="100"
-        cy="100"
-        r="80"
-        fill="none"
-        stroke="#0096db"
-        strokeWidth="5"
-        strokeDasharray="502.65"
-        strokeDashoffset="502.65"
-      >
-        <animate
-          attributeName="stroke-dashoffset"
-          from="502.65"
-          to="0"
-          dur="2s"
-          fill="freeze"
-        />
-      </circle>
-      {/* Letter O with animation */}
+
+      {/* Letter O */}
       <path
         d="
-          M100,40
-          a60,60 0 1,0 0,120
-          a60,60 0 1,0 0,-120
+          M202 120
+          C95 120 9 195 9 287
+          C9 380 95 456 202 456
+          C309 456 395 380 395 287
+          C395 195 309 120 202 120 Z
+
+          M202 137
+          C284 137 348 205 348 287
+          C348 371 284 438 202 438
+          C120 438 56 371 56 287
+          C56 205 120 137 202 137 Z
         "
-        fill="none"
-        stroke="url(#gradient)"
-        strokeWidth="10"
-        strokeDasharray="377"
-        strokeDashoffset="377"
-      >
-        <animate
-          attributeName="stroke-dashoffset"
-          from="377"
-          to="0"
-          dur="2s"
-          begin="0.5s"
-          fill="freeze"
-        />
-      </path>
-      {/* Complete Letter M with middle "V" and animation */}
+        fill={logoColor}
+        fillRule="evenodd"
+        mask="url(#om-ring-mask)"
+      />
+
+      {/* Curved letter M */}
       <path
         d="
-          M70,140
-          L85,80
-          L100,110
-          L115,80
-          L130,140
-          L120,140
-          L100,100
-          L80,140
+          M87 73
+          Q115 84 144 106
+          Q163 91 177 87
+          L180 92
+          Q160 109 166 144
+          L202 303
+          L240 144
+          Q245 110 223 92
+          L226 87
+          Q241 92 260 106
+          Q289 84 317 73
+          L320 78
+          Q298 97 286 141
+          C306 247 335 407 401 455
+          L399 461
+          Q366 454 328 461
+          L257 263
+          L240 328
+          Q232 352 251 375
+          L252 381
+          Q242 388 229 388
+          Q222 405 202 425
+          Q181 405 175 388
+          Q162 388 153 381
+          L151 375
+          Q169 354 165 335
+          L146 262
+          L78 461
+          Q39 453 5 461
+          L2 456
+          Q65 411 106 222
+          Q119 167 117 141
+          Q109 100 85 79
           Z
         "
-        fill="url(#gradient)"
-        stroke="url(#gradient)"
-        strokeWidth="1"
-        strokeDasharray="180"
-        strokeDashoffset="180"
-      >
-        <animate
-          attributeName="stroke-dashoffset"
-          from="180"
-          to="0"
-          dur="2s"
-          begin="1s"
-          fill="freeze"
-        />
-      </path>
-      {/* Star on top */}
+        fill={logoColor}
+        clipPath="url(#om-letter-mask)"
+      />
+
+      {/* Gold star */}
       <path
+        className="om-star"
         d="
-          M100 20 
-          L108 40 
-          L125 40 
-          L112 50 
-          L118 70 
-          L100 60 
-          L82 70 
-          L88 50 
-          L75 40 
-          L92 40 
+          M202 0
+          L211 24
+          L239 24
+          L217 40
+          L225 67
+          L202 51
+          L179 67
+          L187 40
+          L165 24
+          L194 24
           Z
         "
-        fill="#f3c518"
-        opacity="0"
-      >
-        <animate
-          attributeName="opacity"
-          from="0"
-          to="1"
-          dur="0.5s"
-          begin="2s"
-          fill="freeze"
-        />
-      </path>
+        fill={starColor}
+      />
+
+      {/* Animations */}
+      <style>{`
+        .om-ring-draw {
+          animation: drawRing 1.4s ease-out both;
+        }
+
+        .om-letter-reveal {
+          transform-origin: 0 0;
+          animation: revealLetter 1.2s 0.6s ease-out both;
+        }
+
+        .om-star {
+          animation: revealStar 0.5s 1.8s ease-out both;
+        }
+
+        @keyframes drawRing {
+          from { stroke-dashoffset: 1; }
+          to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes revealLetter {
+          from { transform: scaleY(0); }
+          to { transform: scaleY(1); }
+        }
+
+        @keyframes revealStar {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .om-ring-draw,
+          .om-letter-reveal,
+          .om-star {
+            animation: none;
+          }
+        }
+      `}</style>
     </svg>
   );
 }
